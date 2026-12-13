@@ -1,201 +1,199 @@
-Подготовил README на основе загруженного `Code.java`. Описал реальные возможности программы, структуру тестовых файлов, запуск и поддерживаемый синтаксис Markdown. Также оставил отдельные места для ссылок на презентацию и видео.
+I have prepared a README based on the uploaded `Code.java` file. It outlines the program's actual capabilities, the structure of the test files, instructions for running the program, and the supported Markdown syntax. I have also included placeholders for links to a presentation and a video.
 
 # Markdown to HTML Converter
 
-Программа для преобразования документов Markdown (`.md`) в HTML (`.html`) на языке Java.
+A Java-based program for converting Markdown (`.md`) documents into HTML (`.html`).
 
-Конвертер считывает Markdown-файлы, распознаёт поддерживаемые элементы разметки и формирует HTML-документ с соответствующими тегами.
+The converter reads Markdown files, identifies supported markup elements, and generates an HTML document containing the corresponding tags.
 
-## Возможности
+## Features
 
-Программа поддерживает следующие элементы Markdown:
+The program supports the following Markdown elements:
 
-- **Заголовки** — от первого до шестого уровня (`#` – `######`).
-- **Маркированные списки** — элементы, начинающиеся с `-` или `*`.
-- **Цитаты** — строки, начинающиеся с `>`.
-- **Горизонтальная линия** — `---`.
-- **Блоки кода** — текст между тройными обратными кавычками.
-- **Абзацы** — последовательности обычных строк.
-- **Жирный текст** — `**текст**`.
-- *Курсивный текст* — `*текст*`.
-- `Встроенный код` — `` `код` ``.
-- **Ссылки** — `[название](адрес)`.
+- **Headings** — levels 1 through 6 (`#` – `######`).
+- **Unordered lists** — items beginning with `-` or `*`.
+- **Blockquotes** — lines beginning with `>`.
+- **Horizontal rules** — `---`.
+- **Code blocks** — text enclosed in triple backticks.
+- **Paragraphs** — sequences of standard text lines.
+- **Bold text** — `**text**`.
+- *Italic text* — `*text*`.
+- `Inline code` — `` `code` ``.
+- **Links** — `[title](url)`.
 
-Также предусмотрено экранирование специальных HTML-символов: `&`, `<` и `>`. Это помогает корректно отображать текст и не интерпретировать его как HTML-разметку.
+The program also handles the escaping of special HTML characters: `&`, `<`, and `>`. This ensures that text is displayed correctly rather than being interpreted as HTML markup.
 
-## Используемые технологии
+## Technologies Used
 
 - Java
-- `ArrayList` для хранения строк исходного и результирующего документов.
-- `BufferedReader` для чтения файлов.
-- `BufferedWriter` для записи HTML-файлов.
-- `StringBuilder` для формирования текстовых блоков.
+- `ArrayList` for storing lines from the source and output documents.
+- `BufferedReader` for reading files.
+- `BufferedWriter` for writing HTML files.
+- `StringBuilder` for constructing text blocks.
 
-## Структура проекта
+## Project Structure
 
-Программа рассчитана на обработку 10 тестовых документов.
-
-```
+The program is designed to process 10 test documents. ```
 project/
 ├── src/
 │   └── Code.java
 │
 └── tests/
-    ├── test_01/
-    │   ├── input.md
-    │   └── output.html
-    ├── test_02/
-    │   ├── input.md
-    │   └── output.html
-    ├── ...
-    └── test_10/
-        ├── input.md
-        └── output.html
+├── test_01/
+│   ├── input.md
+│   └── output.html
+├── test_02/
+│   ├── input.md
+│   └── output.html
+├── ...
+└── test_10/
+├── input.md
+└── output.html
 ```
 
-Для каждого теста используется отдельная папка:
+Each test is contained in its own separate folder:
 
-- `input.md` — исходный Markdown-документ.
-- `output.html` — результат преобразования.
+- `input.md` — the source Markdown document.
+- `output.html` — the result of the conversion.
 
-## Как работает программа
+## How the program works
 
-1. Программа последовательно перебирает тесты с первого по десятый.
-2. Считывает содержимое файла `input.md`.
-3. Анализирует строки и определяет тип Markdown-элементов.
-4. Преобразует найденные элементы в соответствующие HTML-теги.
-5. Формирует полноценный HTML-документ.
-6. Сохраняет результат в файл `output.html`.
+1. The program iterates through the tests sequentially, from the first to the tenth.
+2. It reads the contents of the `input.md` file.
+3. It analyzes the lines to identify the types of Markdown elements.
+4. It converts the identified elements into their corresponding HTML tags.
+5. It constructs a complete HTML document.
+6. It saves the result to an `output.html` file.
 
-Если исходный файл не удаётся открыть, программа выводит сообщение об ошибке и переходит к следующему тесту.
+If the source file cannot be opened, the program displays an error message and proceeds to the next test.
 
-## Примеры преобразования
+## Conversion examples
 
-### Заголовки
+### Headings
 
 Markdown:
 
 ```
-# Главный заголовок
-## Подзаголовок
+# Main heading
+## Subheading
 ```
 
 HTML:
 
 ```
-<h1>Главный заголовок</h1>
-<h2>Подзаголовок</h2>
+<h1>Main heading</h1>
+<h2>Subheading</h2>
 ```
 
-### Маркированный список
+### Unordered list
 
 Markdown:
 
 ```
-- Первый элемент
-- Второй элемент
-- Третий элемент
+- First item
+- Second item
+- Third item
 ```
 
 HTML:
 
 ```
 <ul>
-  <li>Первый элемент</li>
-  <li>Второй элемент</li>
-  <li>Третий элемент</li>
+<li>First item</li>
+<li>Second item</li>
+<li>Third item</li>
 </ul>
 ```
 
-### Цитата
+### Blockquote
 
 Markdown:
 
 ```
-> Это пример цитаты.
-> Вторая строка цитаты.
+> This is an example of a blockquote.
+> The second line of the blockquote.
 ```
 
 HTML:
 
 ```
-<blockquote><p>Это пример цитаты. Вторая строка цитаты.</p></blockquote>
+<blockquote><p>This is an example of a blockquote.
+``` The second line of the quote.</p></blockquote>
 ```
 
-### Форматирование текста
+### Text Formatting
 
 Markdown:
 
 ```
-**Жирный текст**
-*Курсивный текст*
-`Фрагмент кода`
+**Bold text**
+*Italic text*
+`Code snippet`
 [Google](https://google.com)
 ```
 
 HTML:
 
 ```
-<strong>Жирный текст</strong>
-<em>Курсивный текст</em>
-<code>Фрагмент кода</code>
+<strong>Bold text</strong>
+<em>Italic text</em>
+<code>Code snippet</code>
 <a href="https://google.com">Google</a>
 ```
 
-## Запуск проекта
+## Running the Project
 
-Для запуска необходима установленная Java версии 11 или выше.
+To run the project, you must have Java version 11 or higher installed.
 
-1. Склонируйте репозиторий:
-
-```
-git clone <ссылка-на-репозиторий>
-```
-
-2. Перейдите в папку проекта:
+1. Clone the repository:
 
 ```
-cd <папка-проекта>
+git clone <repository-url>
 ```
 
-3. Убедитесь, что тестовые файлы находятся в папке `tests` и имеют правильную структуру.
-4. Скомпилируйте программу:
+2. Navigate to the project folder:
+
+```
+cd <project-folder>
+```
+
+3. Ensure that the test files are located in the `tests` folder and follow the correct structure.
+4. Compile the program:
 
 ```
 javac Code.java
 ```
 
-5. Запустите её:
+5. Run the program:
 
 ```
 java Code
 ```
 
-После выполнения программы результаты преобразования появятся в файлах `output.html` соответствующих тестовых папок.
+Once the program has finished executing, the conversion results will appear in `output.html` files located within the respective test folders.
 
-## Особенности реализации
+## Implementation Details
 
-- Обработка выполняется последовательно для десяти тестовых файлов.
-- HTML-документ автоматически получает базовую структуру: `DOCTYPE`, `html`, `head` и `body`.
-- Пустые строки пропускаются при обработке.
-- Несколько последовательных строк одного абзаца объединяются в один HTML-элемент.
-- Содержимое блоков кода экранируется, чтобы HTML-символы отображались как обычный текст.
-- Незакрытые или некорректно оформленные inline-конструкции не преобразуются в соответствующие HTML-элементы.
+- Processing is performed sequentially for ten test files.
+- The HTML document is automatically assigned a basic structure: `DOCTYPE`, `html`, `head`, and `body`.
+- Empty lines are skipped during processing.
+- Consecutive lines belonging to the same paragraph are combined into a single HTML element.
+- The content of code blocks is escaped so that HTML characters are displayed as plain text.
+- Inline constructs that are unclosed or incorrectly formatted are not converted into their corresponding HTML elements.
 
-## Дополнительные материалы
+## Additional Resources
 
-### Презентация проекта
+### Project Presentation
 
-Открыть презентацию
+(https://docs.google.com/presentation/d/1cGr1ze82Rj-9FEJmisVFZ_pYU8ZnIlXa/edit?rtpof=true)
 
-### Видео проекта
+### Project Video
 
-Посмотреть видео
+[Watch video](https://drive.google.com/drive/folders/1Ritn7dXiHalh4Ppj2EbswO_gGMvm2xAa?hl=ru)
 
----
 
-## Автор
+## Author
 
 **Markdown to HTML Converter**
 
-Проект разработан на Java.
+Project developed in Java.
