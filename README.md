@@ -4,8 +4,8 @@ A Java program that converts Markdown (`input.md`) documents into HTML (`output.
 
 ## Presentation and Video
 
-- [Project presentation](https://docs.google.com/presentation/d/1cGr1ze82Rj-9FEJmisVFZ_pYU8ZnIlXa/edit?usp=sharing&ouid=113742001133448141583&rtpof=true&sd=true)
-- [Project video](https://drive.google.com/file/d/1Gx0yNmdT0vIzuTpZmUaK81JDuwl_QLvx/view?usp=sharing)
+- [Project presentation](https://docs.google.com/presentation/d/1cGr1ze82Rj-9FEJmisVFZ_pYU8ZnIlXa/edit?rtpof=true)
+- [Project video](https://drive.google.com/drive/folders/1Ritn7dXiHalh4Ppj2EbswO_gGMvm2xAa?hl=ru)
 
 ## Overview
 
@@ -70,19 +70,62 @@ Inline scanning is linear for typical text, but can reach O(m²) for a line of l
 | `ArrayList<String>` | Source lines, HTML lines, list items and code block lines |
 | `StringBuilder` | Paragraphs, quotes and converted inline text |
 
-## Screenshots
+## Usage Examples
+
+The examples below show Markdown input and the HTML that goes inside `<body>`.
 
 ### Headings and text formatting
 
-![Headings, formatting and a link](screenshots/headings-and-formatting.png)
+```markdown
+# Main Heading
+
+This is **bold**, *italic* and `inline code`.
+
+Visit [Google](https://google.com) to search.
+```
+
+```html
+<h1>Main Heading</h1>
+<p>This is <strong>bold</strong>, <em>italic</em> and <code>inline code</code>.</p>
+<p>Visit <a href="https://google.com">Google</a> to search.</p>
+```
 
 ### Lists, blockquotes and horizontal rules
 
-![List, blockquote and horizontal rule](screenshots/lists-and-quotes.png)
+```markdown
+- First item
+- Second item
+
+> This is a blockquote.
+> Its second line.
+
+---
+```
+
+```html
+<ul>
+  <li>First item</li>
+  <li>Second item</li>
+</ul>
+<blockquote><p>This is a blockquote. Its second line.</p></blockquote>
+<hr>
+```
 
 ### Code blocks and special characters
 
-![Code block with escaped characters](screenshots/code-blocks.png)
+````markdown
+```java
+if (a < b && b > c) {
+    System.out.println("Correct");
+}
+```
+````
+
+```html
+<pre><code>if (a &lt; b &amp;&amp; b &gt; c) {
+    System.out.println("Correct");
+}</code></pre>
+```
 
 ## Project Structure
 
