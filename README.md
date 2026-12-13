@@ -1,199 +1,110 @@
-I have prepared a README based on the uploaded `Code.java` file. It outlines the program's actual capabilities, the structure of the test files, instructions for running the program, and the supported Markdown syntax. I have also included placeholders for links to a presentation and a video.
-
 # Markdown to HTML Converter
 
-A Java-based program for converting Markdown (`.md`) documents into HTML (`.html`).
+A Java program that converts Markdown (`input.md`) documents into HTML (`output.html`).
 
-The converter reads Markdown files, identifies supported markup elements, and generates an HTML document containing the corresponding tags.
+## Presentation and Video
 
-## Features
+- [Project presentation](https://docs.google.com/presentation/d/1cGr1ze82Rj-9FEJmisVFZ_pYU8ZnIlXa/edit?usp=sharing&ouid=113742001133448141583&rtpof=true&sd=true)
+- [Project video](https://drive.google.com/file/d/1Gx0yNmdT0vIzuTpZmUaK81JDuwl_QLvx/view?usp=sharing)
 
-The program supports the following Markdown elements:
+## Overview
 
-- **Headings** — levels 1 through 6 (`#` – `######`).
-- **Unordered lists** — items beginning with `-` or `*`.
-- **Blockquotes** — lines beginning with `>`.
-- **Horizontal rules** — `---`.
-- **Code blocks** — text enclosed in triple backticks.
-- **Paragraphs** — sequences of standard text lines.
-- **Bold text** — `**text**`.
-- *Italic text* — `*text*`.
-- `Inline code` — `` `code` ``.
-- **Links** — `[title](url)`.
+The program processes ten test folders in turn. For each one it reads `input.md`, converts it and writes a complete HTML document to `output.html`. If an input file cannot be opened, it prints a message and moves on to the next test.
 
-The program also handles the escaping of special HTML characters: `&`, `<`, and `>`. This ensures that text is displayed correctly rather than being interpreted as HTML markup.
+### Supported syntax
 
-## Technologies Used
+| Markdown | HTML |
+|---|---|
+| `#` to `######` | `<h1>` to `<h6>` |
+| `- item`, `* item` | `<ul><li>` |
+| `> quote` | `<blockquote><p>` |
+| `---` | `<hr>` |
+| Triple-backtick fences | `<pre><code>` |
+| `**bold**` | `<strong>` |
+| `*italic*` | `<em>` |
+| `` `code` `` | `<code>` |
+| `[title](url)` | `<a href="url">` |
+| Other text | `<p>` |
 
-- Java
-- `ArrayList` for storing lines from the source and output documents.
-- `BufferedReader` for reading files.
-- `BufferedWriter` for writing HTML files.
-- `StringBuilder` for constructing text blocks.
+### Design
+
+The work is split into three stages:
+
+1. **Read:** `readDocument` loads the file into a list of lines.
+2. **Render:** `renderDocument` identifies each block and passes it to a matching method, such as `renderList` or `renderQuote`. Text inside blocks goes through `convertInline`.
+3. **Save:** `saveDocument` writes the resulting HTML lines to the file.
+
+Each block type has one method that detects it and one that renders it, so a new type can be added without rewriting the others.
+
+### Challenges
+
+- **Order of checks:** special lines must be recognized before they are treated as ordinary paragraph text.
+- **Multi-line blocks:** consecutive list, quote and paragraph lines must be grouped into one element.
+- **Unmatched markers:** a lone `*`, `` ` `` or `[` must stay as plain text.
+- **`**` and `*`:** the double asterisk has to be checked first.
+- **Special characters:** `<`, `>` and `&` must be escaped so they are not read as HTML.
+
+### Possible improvements
+
+- Add numbered and nested lists, tables and images.
+- Support nested inline formatting, such as italic inside bold or formatting inside a link title.
+- Replace `source.remove(position)` with a line index. Removing from an `ArrayList` shifts the remaining elements, which can take O(n²) time on large files.
+- Validate link schemes, for example to reject `javascript:` URLs.
+- Add automated tests that compare the output with expected HTML.
+- Accept input and output paths as command-line arguments.
+
+## Algorithms and Data Structures
+
+### Algorithms
+
+- **Line-by-line block parsing:** the type of the current line decides which method handles it. That method consumes all the lines belonging to the block.
+- **Inline scanning:** `convertInline` reads the text from left to right. On finding an opening marker, it searches forward for the closing one. If there is no valid pair, the marker is kept as text.
+- **HTML escaping:** `escapeMarkup` replaces `&` first, then `<` and `>`. Double quotes in link addresses are also replaced.
+
+Inline scanning is linear for typical text, but can reach O(m²) for a line of length m with many unmatched markers.
+
+### Data structures
+
+| Structure | Use |
+|---|---|
+| `ArrayList<String>` | Source lines, HTML lines, list items and code block lines |
+| `StringBuilder` | Paragraphs, quotes and converted inline text |
+
+## Screenshots
+
+### Headings and text formatting
+
+![Headings, formatting and a link](screenshots/headings-and-formatting.png)
+
+### Lists, blockquotes and horizontal rules
+
+![List, blockquote and horizontal rule](screenshots/lists-and-quotes.png)
+
+### Code blocks and special characters
+
+![Code block with escaped characters](screenshots/code-blocks.png)
 
 ## Project Structure
 
-The program is designed to process 10 test documents. ```
+```text
 project/
 ├── src/
 │   └── Code.java
-│
 └── tests/
-├── test_01/
-│   ├── input.md
-│   └── output.html
-├── test_02/
-│   ├── input.md
-│   └── output.html
-├── ...
-└── test_10/
-├── input.md
-└── output.html
-```
-
-Each test is contained in its own separate folder:
-
-- `input.md` — the source Markdown document.
-- `output.html` — the result of the conversion.
-
-## How the program works
-
-1. The program iterates through the tests sequentially, from the first to the tenth.
-2. It reads the contents of the `input.md` file.
-3. It analyzes the lines to identify the types of Markdown elements.
-4. It converts the identified elements into their corresponding HTML tags.
-5. It constructs a complete HTML document.
-6. It saves the result to an `output.html` file.
-
-If the source file cannot be opened, the program displays an error message and proceeds to the next test.
-
-## Conversion examples
-
-### Headings
-
-Markdown:
-
-```
-# Main heading
-## Subheading
-```
-
-HTML:
-
-```
-<h1>Main heading</h1>
-<h2>Subheading</h2>
-```
-
-### Unordered list
-
-Markdown:
-
-```
-- First item
-- Second item
-- Third item
-```
-
-HTML:
-
-```
-<ul>
-<li>First item</li>
-<li>Second item</li>
-<li>Third item</li>
-</ul>
-```
-
-### Blockquote
-
-Markdown:
-
-```
-> This is an example of a blockquote.
-> The second line of the blockquote.
-```
-
-HTML:
-
-```
-<blockquote><p>This is an example of a blockquote.
-``` The second line of the quote.</p></blockquote>
-```
-
-### Text Formatting
-
-Markdown:
-
-```
-**Bold text**
-*Italic text*
-`Code snippet`
-[Google](https://google.com)
-```
-
-HTML:
-
-```
-<strong>Bold text</strong>
-<em>Italic text</em>
-<code>Code snippet</code>
-<a href="https://google.com">Google</a>
+    ├── test_01/
+    │   ├── input.md
+    │   └── output.html
+    ├── ...
+    └── test_10/
+        ├── input.md
+        └── output.html
 ```
 
 ## Running the Project
 
-To run the project, you must have Java version 11 or higher installed.
+Java 15 or newer is required. Run these commands from the project root, because the test paths are relative to it:
 
-1. Clone the repository:
-
+```bash
+javac -encoding UTF-8 -d out src/Code.java
+java -cp out Code
 ```
-git clone <repository-url>
-```
-
-2. Navigate to the project folder:
-
-```
-cd <project-folder>
-```
-
-3. Ensure that the test files are located in the `tests` folder and follow the correct structure.
-4. Compile the program:
-
-```
-javac Code.java
-```
-
-5. Run the program:
-
-```
-java Code
-```
-
-Once the program has finished executing, the conversion results will appear in `output.html` files located within the respective test folders.
-
-## Implementation Details
-
-- Processing is performed sequentially for ten test files.
-- The HTML document is automatically assigned a basic structure: `DOCTYPE`, `html`, `head`, and `body`.
-- Empty lines are skipped during processing.
-- Consecutive lines belonging to the same paragraph are combined into a single HTML element.
-- The content of code blocks is escaped so that HTML characters are displayed as plain text.
-- Inline constructs that are unclosed or incorrectly formatted are not converted into their corresponding HTML elements.
-
-## Additional Resources
-
-### Project Presentation
-
-(https://docs.google.com/presentation/d/1cGr1ze82Rj-9FEJmisVFZ_pYU8ZnIlXa/edit?rtpof=true)
-
-### Project Video
-
-[Watch video](https://drive.google.com/drive/folders/1Ritn7dXiHalh4Ppj2EbswO_gGMvm2xAa?hl=ru)
-
-
-## Author
-
-**Markdown to HTML Converter**
-
-Project developed in Java.
